@@ -1,0 +1,176 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.site{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);background:var(--color-background-tertiary);width:100%}
+.demo-banner{background:#FEF3C7;border-bottom:1px solid #F59E0B;padding:7px 1rem;text-align:center;font-size:12px;color:#92400E;font-weight:500}
+.nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:10}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.3px}
+.logo span{color:#1B5E8C}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:13px;color:var(--color-text-secondary);text-decoration:none}
+.nav-cta{background:#1B5E8C;color:#fff !important;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:500}
+.hero{background:linear-gradient(150deg,#0A2E47 0%,#1B5E8C 60%,#2D8BBF 100%);padding:3.5rem 2rem 3rem;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.25rem}
+.hero h1{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;line-height:1.18;margin-bottom:1rem;max-width:480px}
+.hero h1 em{font-style:normal;color:#7EC8E8}
+.hero p{font-size:14px;font-weight:300;line-height:1.75;max-width:440px;opacity:0.88;margin-bottom:2rem}
+.search-bar{background:var(--color-background-primary);border-radius:10px;padding:12px 16px;display:flex;gap:10px;align-items:center;max-width:480px}
+.search-bar select{flex:1;border:none;background:transparent;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--color-text-primary);outline:none}
+.search-bar button{background:#1B5E8C;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.stats-bar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:1.25rem 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-item{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#1B5E8C}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.section{padding:2.5rem 2rem;background:var(--color-background-primary)}
+.section-alt{padding:2.5rem 2rem;background:var(--color-background-tertiary)}
+.section-tag{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:#1B5E8C;margin-bottom:0.4rem}
+.section-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;margin-bottom:0.5rem}
+.section-sub{font-size:14px;color:var(--color-text-secondary);line-height:1.7;max-width:480px;margin-bottom:1.75rem}
+.biens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.bien-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.bien-img{height:110px;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:32px;color:#1B5E8C;position:relative}
+.bien-badge{position:absolute;top:8px;left:8px;background:#1B5E8C;color:#fff;font-size:10px;font-weight:500;padding:3px 8px;border-radius:4px}
+.bien-body{padding:10px 12px}
+.bien-body h3{font-size:13px;font-weight:500;margin-bottom:4px}
+.bien-body p{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px}
+.bien-price{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#1B5E8C}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.service-card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem 1rem}
+.service-icon{width:40px;height:40px;border-radius:10px;background:#E6F1FB;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:20px;color:#1B5E8C}
+.service-card h3{font-size:13px;font-weight:500;margin-bottom:4px}
+.service-card p{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.contact-section{background:#0A2E47;margin:0 2rem 2rem;border-radius:16px;padding:2rem;color:#fff;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.contact-text h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px}
+.contact-text p{font-size:13px;opacity:0.7;line-height:1.6;max-width:280px}
+.contact-form{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px}
+.contact-form input,.contact-form select{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;padding:10px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none}
+.contact-form input::placeholder{color:rgba(255,255,255,0.45)}
+.contact-form select option{background:#0A2E47}
+.contact-form button{background:#1B5E8C;color:#fff;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer}
+.footer-bar{background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);padding:1.25rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.footer-item{display:flex;align-items:center;gap:10px}
+.footer-icon{width:34px;height:34px;border-radius:8px;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:17px;color:#1B5E8C;flex-shrink:0}
+.footer-item p{font-size:11px;color:var(--color-text-secondary)}
+.footer-item strong{font-size:12px;font-weight:500;display:block}
+.footer{background:#0A2E47;color:rgba(255,255,255,0.4);text-align:center;padding:1rem 2rem;font-size:11px}
+.footer strong{color:rgba(255,255,255,0.75)}
+</style>
+
+<div class="site">
+  <div class="demo-banner">Aperçu démo — Actif Immo · Dakar, Sénégal</div>
+
+  <nav class="nav">
+    <div class="logo">Actif <span>Immo</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Locations</a></li>
+      <li><a href="#">Ventes</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#" class="nav-cta">Nous contacter</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">Immobilier · Dakar · Location · Vente</div>
+    <h1>Trouvez votre bien idéal à <em>Dakar</em></h1>
+    <p>Actif Immo vous accompagne dans vos projets immobiliers — location, vente et gestion de biens dans toute la capitale.</p>
+    <div class="search-bar">
+      <select>
+        <option disabled selected>Type de bien</option>
+        <option>Appartement</option>
+        <option>Villa</option>
+        <option>Bureau</option>
+        <option>Terrain</option>
+      </select>
+      <select>
+        <option disabled selected>Quartier</option>
+        <option>Almadies</option>
+        <option>Mermoz</option>
+        <option>Point E</option>
+        <option>Sacré Coeur</option>
+      </select>
+      <button onclick="sendPrompt('Quels biens Actif Immo propose-t-il à Dakar ?')">Chercher ↗</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Biens disponibles</div></div>
+    <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Années d'expérience</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Clients satisfaits</div></div>
+    <div class="stat-item"><div class="stat-num">Dakar</div><div class="stat-label">Zone de couverture</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">Nos annonces récentes</div>
+    <div class="section-title">Biens disponibles</div>
+    <div class="section-sub">Appartements, villas et bureaux à louer ou à vendre dans les meilleurs quartiers de Dakar.</div>
+    <div class="biens-grid">
+      <div class="bien-card">
+        <div class="bien-img"><i class="ti ti-building" aria-hidden="true"></i><span class="bien-badge">À louer</span></div>
+        <div class="bien-body"><h3>Appartement F3 — Almadies 2</h3><p>2 chambres · 2 SDB · 1 cuisine</p><div class="bien-price">Sur demande</div></div>
+      </div>
+      <div class="bien-card">
+        <div class="bien-img"><i class="ti ti-home" aria-hidden="true"></i><span class="bien-badge">À louer</span></div>
+        <div class="bien-body"><h3>Villa — Almadies</h3><p>4 chambres · Piscine · Jardin</p><div class="bien-price">Sur demande</div></div>
+      </div>
+      <div class="bien-card">
+        <div class="bien-img"><i class="ti ti-building-skyscraper" aria-hidden="true"></i><span class="bien-badge">À vendre</span></div>
+        <div class="bien-body"><h3>Appartement — Sacré Coeur</h3><p>3 chambres · Standing · Neuf</p><div class="bien-price">Sur demande</div></div>
+      </div>
+      <div class="bien-card">
+        <div class="bien-img"><i class="ti ti-door" aria-hidden="true"></i><span class="bien-badge">À louer</span></div>
+        <div class="bien-body"><h3>Studio meublé — Mermoz</h3><p>1 chambre · Meublé · Calme</p><div class="bien-price">Sur demande</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-alt">
+    <div class="section-tag">Nos expertises</div>
+    <div class="section-title">Ce que nous faisons</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-key" aria-hidden="true"></i></div>
+        <h3>Location</h3>
+        <p>Appartements, villas et studios meublés ou vides dans tout Dakar.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-writing" aria-hidden="true"></i></div>
+        <h3>Vente</h3>
+        <p>Accompagnement complet pour l'achat et la vente de vos biens.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-settings" aria-hidden="true"></i></div>
+        <h3>Gestion locative</h3>
+        <p>Gestion de votre patrimoine immobilier en toute sérénité.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-message" aria-hidden="true"></i></div>
+        <h3>Conseil</h3>
+        <p>Expertise du marché dakarois pour sécuriser vos investissements.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-text">
+      <h2>Un projet immobilier ?</h2>
+      <p>Contactez-nous et notre équipe vous répond sous 24h avec les meilleures offres disponibles.</p>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Votre nom et prénom" />
+      <select><option disabled selected>Votre besoin</option><option>Location</option><option>Achat</option><option>Vente</option><option>Gestion locative</option></select>
+      <input type="text" placeholder="Téléphone / WhatsApp" />
+      <button>Envoyer ma demande →</button>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-item"><div class="footer-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div><p>Adresse</p><strong>Dakar, Sénégal</strong></div></div>
+    <div class="footer-item"><div class="footer-icon"><i class="ti ti-phone" aria-hidden="true"></i></div><div><p>Téléphone</p><strong>33 865 09 28</strong></div></div>
+    <div class="footer-item"><div class="footer-icon"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div><div><p>WhatsApp</p><strong>76 445 34 33</strong></div></div>
+    <div class="footer-item"><div class="footer-icon"><i class="ti ti-clock" aria-hidden="true"></i></div><div><p>Horaires</p><strong>Lun–Sam · 8h–18h</strong></div></div>
+  </div>
+
+  <div class="footer">© 2026 <strong>Actif Immo</strong> · Agence immobilière · Dakar, Sénégal</div>
+</div>
